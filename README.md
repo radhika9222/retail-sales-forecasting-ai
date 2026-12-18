@@ -31,6 +31,11 @@ It includes data preprocessing, feature engineering, model training, evaluation,
 7. Product-wise sales analysis.
 8. Interactive dashboard with date and product filters.
 
+## Dashboard Preview
+
+![Retail Sales Forecasting Dashboard](screenshots/dashboard.png)
+
+
 ## AI Model Architecture
 
 The advanced neural network uses:
@@ -86,7 +91,7 @@ retail-sales-forecasting-ai/
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/radhika9222/retail-sales-forecasting-ai.git
 ```
 
 Move into the project folder:
@@ -98,7 +103,7 @@ cd retail-sales-forecasting-ai
 Create a virtual environment:
 
 ```bash
-python -m venv venv
+.\venv\Scripts\Activate.ps1
 ```
 
 Activate it on Windows:
