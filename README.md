@@ -36,6 +36,8 @@ It includes data preprocessing, feature engineering, model training, evaluation,
 ![Retail Sales Forecasting Dashboard](screenshots/dashboard.png)
 
 
+
+
 ## AI Model Architecture
 
 The advanced neural network uses:
@@ -161,3 +163,4 @@ The 2026 dataset contains synthetic sales records generated for project developm
 ## Author
 
 AI and Machine Learning Portfolio Project.
+Working on RSA-1: Seven-day sales forecasting API.
