@@ -1,6 +1,6 @@
 
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from fastapi import FastAPI
+from pydantic import BaseModel, Field, validator
 import torch
 
 from model_loader import model
@@ -8,15 +8,26 @@ from model_loader import model
 app = FastAPI(title="Retail Sales Forecasting API")
 
 
-# Input data structure
+# Input data structure with validation
 class PredictionInput(BaseModel):
+
     product: str
-    promotion: int
-    day_of_week: int
-    day_of_year: int
-    lag_1: float
-    lag_7: float
-    rolling_avg_7: float
+    promotion: int = Field(ge=0, le=1)
+    day_of_week: int = Field(ge=0, le=6)
+    day_of_year: int = Field(ge=1, le=366)
+
+    lag_1: float = Field(ge=0)
+    lag_7: float = Field(ge=0)
+    rolling_avg_7: float = Field(ge=0)
+
+    @validator("product")
+    def validate_product(cls, value):
+        value = value.strip().title()
+
+        if value not in ["Laptop", "Mobile"]:
+            raise ValueError("Product must be Laptop or Mobile")
+
+        return value
 
 
 # Home endpoint
@@ -25,7 +36,7 @@ def home():
     return {"message": "Retail AI API is running"}
 
 
-# Real PyTorch prediction endpoint
+# Prediction endpoint
 @app.post("/predict")
 def predict(data: PredictionInput):
 
@@ -34,18 +45,12 @@ def predict(data: PredictionInput):
         "Mobile": 1
     }
 
-    product = data.product.strip().title()
-
-    if product not in product_ids:
-        raise HTTPException(
-            status_code=404,
-            detail="Product not found"
-        )
-
     prices = {
         "Laptop": 45000,
         "Mobile": 15000
     }
+
+    product = data.product
 
     input_data = [
         product_ids[product],
